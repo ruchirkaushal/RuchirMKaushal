@@ -2,13 +2,19 @@ import {
   FaGithub,
   FaLinkedinIn,
   FaInstagram,
+  FaRobot,
 } from "react-icons/fa6";
 import "./styles/SocialIcons.css";
 import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
 import HoverLinks from "./HoverLinks";
 
-const SocialIcons = () => {
+interface SocialIconsProps {
+  isChatbotOpen: boolean;
+  setIsChatbotOpen: (isOpen: boolean) => void;
+}
+
+const SocialIcons = ({ isChatbotOpen, setIsChatbotOpen }: SocialIconsProps) => {
   useEffect(() => {
     const social = document.getElementById("social") as HTMLElement;
 
@@ -83,6 +89,24 @@ const SocialIcons = () => {
             rel="noreferrer"
           >
             <FaInstagram />
+          </a>
+        </span>
+        <span 
+          onClick={() => setIsChatbotOpen(!isChatbotOpen)} 
+          style={{ cursor: 'pointer' }}
+          title={isChatbotOpen ? "Close AI Chat" : "Talk to Ruchir's AI"}
+        >
+          <a
+            onClick={(e) => {
+              e.preventDefault();
+              setIsChatbotOpen(!isChatbotOpen);
+            }}
+            style={{ 
+              color: isChatbotOpen ? '#6366f1' : 'inherit',
+              transition: 'all 0.3s ease'
+            }}
+          >
+            <FaRobot style={{ filter: isChatbotOpen ? 'drop-shadow(0 0 8px #6366f1)' : 'none' }} />
           </a>
         </span>
       </div>

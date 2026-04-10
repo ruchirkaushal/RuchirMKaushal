@@ -12,7 +12,12 @@ import setSplitText from "./utils/splitText";
 
 const TechStack = lazy(() => import("./TechStack"));
 
-const MainContainer = ({ children }: PropsWithChildren) => {
+interface MainContainerProps extends PropsWithChildren {
+  isChatbotOpen: boolean;
+  setIsChatbotOpen: (isOpen: boolean) => void;
+}
+
+const MainContainer = ({ children, isChatbotOpen, setIsChatbotOpen }: MainContainerProps) => {
   const [isDesktopView, setIsDesktopView] = useState<boolean>(
     window.innerWidth > 1024
   );
@@ -33,7 +38,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     <div className="container-main">
       <Cursor />
       <Navbar />
-      <SocialIcons />
+      <SocialIcons isChatbotOpen={isChatbotOpen} setIsChatbotOpen={setIsChatbotOpen} />
       {isDesktopView && children}
       <div id="smooth-wrapper">
         <div id="smooth-content">
